@@ -162,8 +162,10 @@ export const updateAttendance = async ({ sessionId, userId, status, token }: { s
 /**
  * Fetches the participants of a session.
  */
-export const getSessionParticipants = async (sessionId: number): Promise<SessionParticipant[]> => {
-  const response = await fetch(`/api/sessions/${sessionId}/participants`);
+export const getSessionParticipants = async (sessionId: number, token?: string): Promise<SessionParticipant[]> => {
+  const headers: Record<string, string> = {};
+  if (token) headers['x-auth-token'] = token;
+  const response = await fetch(`/api/sessions/${sessionId}/participants`, { headers });
   if (!response.ok) {
     throw new HttpError('Failed to fetch participants', response.status);
   }

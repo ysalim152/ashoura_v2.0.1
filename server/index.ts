@@ -16,16 +16,35 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 setupRoutes(app);
 
 // Export a function to start the server
-export async function startServer(port) {
+export async function startServer(port?: number | string) {
   try {
-    if (process.env.NODE_ENV === 'production') {
+    const serverPort = Number(port || process.env.PORT || 3000);
+    const isProd = process.env.NODE_ENV === 'production';
+
+    if (isProd) {
       setupStaticServing(app);
+    } else {
+      try {
+        const { createServer: createViteServer } = await import('vite');
+        const vite = await createViteServer({
+          server: { middlewareMode: true },
+          appType: 'spa',
+          configFile: './vite.config.js',
+        });
+        app.use(vite.middlewares);
+      } catch (e) {
+        console.warn('Could not start Vite middleware, falling back to static serving:', e);
+        setupStaticServing(app);
+      }
     }
-    app.listen(port, () => {
-      console.log(`API Server running on port ${port}`);
+
+    const server = app.listen(serverPort, '0.0.0.0', () => {
+      console.log(`Server running on http://0.0.0.0:${serverPort} (${isProd ? 'production' : 'development'})`);
       // Initialize background job for checking overdue pending payments
       startOverduePaymentCronJob();
     });
+
+    return server;
   } catch (err) {
     console.error('Failed to start server:', err);
     process.exit(1);
@@ -33,7 +52,8 @@ export async function startServer(port) {
 }
 
 // Start the server directly if this is the main module
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('index.js') || process.argv[1]?.endsWith('index.ts')) {
   console.log('Starting server...');
-  startServer(process.env.PORT || 3001);
+  startServer();
 }
+

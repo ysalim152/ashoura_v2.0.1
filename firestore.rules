@@ -1,6 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Health check collection for db-adapter
+    match /_health/{id} {
+      allow read, write: if true;
+    }
+
     // Helper to check valid ID
     function isValidId(id) {
       return id != null && id.size() > 0 && id.size() < 128 && id.matches('^[a-zA-Z0-9_\\-]+$');

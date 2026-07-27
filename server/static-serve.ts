@@ -1,4 +1,5 @@
 import path from 'path';
+import fs from 'fs';
 import express from 'express';
 
 /**
@@ -6,15 +7,41 @@ import express from 'express';
  * @param app Express application instance
  */
 export function setupStaticServing(app: express.Application) {
-  // Serve static files from the public directory
-  app.use(express.static(path.join(process.cwd(), 'public')));
+  // Candidate directories where static assets might reside
+  const candidateDirs = [
+    path.join(process.cwd(), 'dist', 'public'),
+    path.join(process.cwd(), 'dist'),
+    path.join(process.cwd(), 'public'),
+    path.join(process.cwd(), 'client', 'public'),
+    path.join(process.cwd(), 'client'),
+  ];
 
-  // For any other routes, serve the index.html file
-  app.get('/{*splat}', (req, res, next) => {
+  const staticDir = candidateDirs.find(d => fs.existsSync(d)) || candidateDirs[candidateDirs.length - 1];
+
+  app.use(express.static(staticDir));
+
+  // For any non-API routes, serve the index.html file
+  app.get('*', (req, res, next) => {
     // Skip API routes
     if (req.path.startsWith('/api/')) {
       return next();
     }
-    res.sendFile(path.join(process.cwd(), 'public', 'index.html'));
+
+    const candidateIndexes = [
+      path.join(staticDir, 'index.html'),
+      path.join(process.cwd(), 'dist', 'public', 'index.html'),
+      path.join(process.cwd(), 'dist', 'index.html'),
+      path.join(process.cwd(), 'public', 'index.html'),
+      path.join(process.cwd(), 'client', 'index.html'),
+    ];
+
+    const indexFile = candidateIndexes.find(f => fs.existsSync(f));
+
+    if (indexFile) {
+      res.sendFile(indexFile);
+    } else {
+      res.status(404).send('Application index file not found.');
+    }
   });
 }
+

@@ -336,7 +336,7 @@ export function Sessions({ hideHeader = false, onSwitchToCatalog, initialTab }: 
   const attendanceMutation = useMutation({
     mutationFn: async ({ sessionId, userId, status }: { sessionId: number; userId: number; status: string }) => {
       if (!token) throw new Error('Authentification requise.');
-      return updateAttendance(sessionId, userId, status, token);
+      return updateAttendance({ sessionId, userId, status, token });
     },
     onSuccess: () => {
       toast.success('Statut de présence mis à jour !');

@@ -7,6 +7,16 @@ export interface AuthUser {
   last_name: string;
   role: string;
   avatar_url?: string | null;
+  birth_date?: string | null;
+  phone?: string | null;
+  emergency_name?: string | null;
+  emergency_phone?: string | null;
+  medical_notes?: string | null;
+  tshirt_size?: string | null;
+  address?: string | null;
+  postal_code?: string | null;
+  city?: string | null;
+  gender?: string | null;
 }
 
 interface AuthContextType {

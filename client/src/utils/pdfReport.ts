@@ -227,7 +227,7 @@ export const exportAttendancePdfReport = (
   doc.text("Ce document certifie le relevé de présence officiel pour la séance mentionnée ci-dessus.", 14, sigY + 10);
 
   // Footer page numbers
-  const totalPages = doc.internal.getNumberOfPages();
+  const totalPages = (doc.internal as any).getNumberOfPages();
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFont('helvetica', 'normal');

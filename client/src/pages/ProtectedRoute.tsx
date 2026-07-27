@@ -5,9 +5,10 @@ import { useAuth } from '../hooks/useAuth';
 interface ProtectedRouteProps {
   children: ReactNode;
   allowedRoles?: string[];
+  requiredRole?: string;
 }
 
-export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) {
+export function ProtectedRoute({ children, allowedRoles, requiredRole }: ProtectedRouteProps) {
   const { user, loading } = useAuth();
 
   if (loading) {
@@ -22,7 +23,8 @@ export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) 
     return <Navigate to="/login" />;
   }
 
-  if (allowedRoles && allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {
+  const roles = allowedRoles || (requiredRole ? [requiredRole] : undefined);
+  if (roles && roles.length > 0 && !roles.includes(user.role)) {
     return <Navigate to="/dashboard" />;
   }
 

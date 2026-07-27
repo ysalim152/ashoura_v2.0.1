@@ -283,7 +283,7 @@ export function Members({ hideHeader = false }: MembersProps) {
       return response;
     },
     enabled: !!token,
-    keepPreviousData: true,
+    placeholderData: (previousData) => previousData,
   });
 
   // Mutation to create a member manually

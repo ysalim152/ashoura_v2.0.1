@@ -21,6 +21,7 @@ import {
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getAvailableSessions } from '../dashboard/sessionApi';
+import { Session } from '../../types';
 import { getActivities } from '../dashboard/activityApi';
 import { useAuth } from '../../hooks/useAuth';
 import { Link } from 'react-router-dom';
@@ -39,9 +40,9 @@ export function Activities() {
   });
 
   // Fetch sessions
-  const { data: sessions, isLoading: isLoadingSessions, error } = useQuery({ 
+  const { data: sessions = [], isLoading: isLoadingSessions, error } = useQuery<Session[]>({ 
     queryKey: ['sessions-public'], 
-    queryFn: getAvailableSessions 
+    queryFn: () => getAvailableSessions(token || undefined) 
   });
 
   const categories = ['Tous', 'Tous publics', 'Adultes', 'Jeunes (Ado/Enfant)', 'Séniors', 'Compétition', 'Loisir'];

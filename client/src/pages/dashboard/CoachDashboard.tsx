@@ -169,9 +169,9 @@ export function CoachDashboard() {
       if (!token) throw new Error('No token available');
       return deleteSession({ sessionId, token });
     },
-    onSuccess: () => {
+    onSuccess: (_, deletedSessionId) => {
       queryClient.invalidateQueries({ queryKey: ['coach-sessions'] });
-      if (selectedSessionId === sessionId) {
+      if (selectedSessionId === deletedSessionId) {
         setSelectedSessionId(null);
       }
     }

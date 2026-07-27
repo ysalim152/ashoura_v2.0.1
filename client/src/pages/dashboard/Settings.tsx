@@ -1208,7 +1208,7 @@ export function Settings() {
           )}
 
           {/* Form Actions footer */}
-          {activeTab !== 'profile' && activeTab !== 'audit' && isUserAdmin && (
+          {activeTab !== 'audit' && isUserAdmin && (
             <div className="flex flex-col sm:flex-row justify-between gap-3 pt-2">
               <Button
                 type="button"

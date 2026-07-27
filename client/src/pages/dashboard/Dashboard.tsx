@@ -618,8 +618,8 @@ export function Dashboard() {
             <div className="flex justify-between">
               <span className="text-indigo-200 font-medium">Date de naissance:</span>
               <span className="text-white font-semibold">
-                {user.birth_date || user.birthDate 
-                  ? new Date(user.birth_date || user.birthDate).toLocaleDateString('fr-FR')
+                {user.birth_date
+                  ? new Date(user.birth_date).toLocaleDateString('fr-FR')
                   : 'Non spécifiée'}
               </span>
             </div>

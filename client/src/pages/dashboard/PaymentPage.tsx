@@ -254,6 +254,7 @@ export function PaymentPage() {
     const m = allMembers.find(mem => mem.id === userId);
     return m ? `${m.first_name} ${m.last_name}` : `Adhérent #${userId}`;
   };
+  const getMember = (userId: number) => allMembers.find(mem => mem.id === userId);
 
   // Filtered registrations for Admin
   const filteredAdminRegs = allRegistrations.filter(r => {

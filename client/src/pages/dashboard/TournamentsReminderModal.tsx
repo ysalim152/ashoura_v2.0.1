@@ -23,7 +23,7 @@ import {
   SendRemindersPayload,
   SendRemindersResponse
 } from './tournamentApi';
-import { getMembers } from './memberApi';
+import { getAllMembers } from './memberApi';
 import toast from 'react-hot-toast';
 
 interface TournamentsReminderModalProps {
@@ -46,7 +46,7 @@ export function TournamentsReminderModal({ tournament, onClose }: TournamentsRem
     queryKey: ['members'],
     queryFn: () => {
       if (!token) return Promise.resolve([]);
-      return getMembers(token);
+      return getAllMembers(token);
     },
     enabled: !!token,
   });
