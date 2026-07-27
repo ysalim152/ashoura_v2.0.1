@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and authentication data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique user ID" },
+        "email": { "type": "string", "description": "Email address" },
+        "password": { "type": "string", "description": "Hashed password" },
+        "first_name": { "type": "string", "description": "First name" },
+        "last_name": { "type": "string", "description": "Last name" },
+        "role": { "type": "string", "description": "User role: member, coach, or admin" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "password", "first_name", "last_name", "role"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Sports and entertainment activities",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "image_url": { "type": "string" },
+        "color": { "type": "string" },
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" }
+      },
+      "required": ["name", "color"]
+    },
+    "Session": {
+      "title": "Session",
+      "description": "Activity session scheduled by a coach or admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "activity_id": { "type": "string" },
+        "coach_id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "session_date": { "type": "string" },
+        "duration_minutes": { "type": "integer" },
+        "location": { "type": "string" },
+        "max_participants": { "type": "integer" },
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" }
+      },
+      "required": ["activity_id", "title", "session_date"]
+    },
+    "SessionRegistration": {
+      "title": "Session Registration",
+      "description": "User registration for a session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "session_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "status": { "type": "string" },
+        "registered_at": { "type": "string" }
+      },
+      "required": ["session_id", "user_id"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Contact form submissions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "message": { "type": "string" },
+        "created_at": { "type": "string" }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Sports or work teams",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Equipment": {
+      "title": "Equipment",
+      "description": "Sports or club equipments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "status": { "type": "string" },
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" }
+      },
+      "required": ["name", "quantity", "status"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Tournament organized by the club",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "activity_id": { "type": "string" },
+        "start_date": { "type": "string" },
+        "end_date": { "type": "string" },
+        "registration_deadline": { "type": "string" },
+        "format": { "type": "string" },
+        "max_participants": { "type": "integer" },
+        "status": { "type": "string" },
+        "location": { "type": "string" },
+        "price_info": { "type": "string" },
+        "rules": { "type": "string" },
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" }
+      },
+      "required": ["name", "activity_id", "start_date", "end_date", "format"]
+    },
+    "TournamentParticipant": {
+      "title": "Tournament Participant",
+      "description": "Participant registered for a tournament",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tournament_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "player_name": { "type": "string" },
+        "registered_at": { "type": "string" }
+      },
+      "required": ["tournament_id", "player_name"]
+    },
+    "TournamentMatch": {
+      "title": "Tournament Match",
+      "description": "Match in a tournament",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tournament_id": { "type": "string" },
+        "round": { "type": "integer" },
+        "match_index": { "type": "integer" },
+        "player1_id": { "type": "string" },
+        "player2_id": { "type": "string" },
+        "player1_name": { "type": "string" },
+        "player2_name": { "type": "string" },
+        "score1": { "type": "integer" },
+        "score2": { "type": "integer" },
+        "winner_id": { "type": "string" },
+        "status": { "type": "string" },
+        "scheduled_at": { "type": "string" }
+      },
+      "required": ["tournament_id", "round", "match_index"]
+    },
+    "SessionFeedback": {
+      "title": "Session Feedback",
+      "description": "Private feedback or notes left by a coach for a session attendee",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "session_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "coach_id": { "type": "string" },
+        "feedback": { "type": "string" },
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" }
+      },
+      "required": ["session_id", "user_id", "coach_id", "feedback"]
+    },
+    "ActivityRegistration": {
+      "title": "Activity Registration",
+      "description": "Subscription of a member to a sport or activity discipline",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "activity_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "level": { "type": "string" },
+        "medical_certificate": { "type": "string" },
+        "extra_insurance": { "type": "boolean" },
+        "emergency_contact": { "type": "string" },
+        "comments": { "type": "string" },
+        "status": { "type": "string" },
+        "registered_at": { "type": "string" }
+      },
+      "required": ["activity_id", "user_id", "level", "medical_certificate", "status"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Collection of users"
+    },
+    "activities": {
+      "schema": "Activity",
+      "description": "Collection of available sports/activities"
+    },
+    "sessions": {
+      "schema": "Session",
+      "description": "Collection of planned sessions"
+    },
+    "session_registrations": {
+      "schema": "SessionRegistration",
+      "description": "Collection of session participants"
+    },
+    "contacts": {
+      "schema": "Contact",
+      "description": "Collection of contact inquiries"
+    },
+    "teams": {
+      "schema": "Team",
+      "description": "Collection of teams"
+    },
+    "equipments": {
+      "schema": "Equipment",
+      "description": "Collection of equipments"
+    },
+    "tournaments": {
+      "schema": "Tournament",
+      "description": "Collection of tournaments"
+    },
+    "tournament_participants": {
+      "schema": "TournamentParticipant",
+      "description": "Collection of tournament participants"
+    },
+    "tournament_matches": {
+      "schema": "TournamentMatch",
+      "description": "Collection of tournament matches"
+    },
+    "session_feedback": {
+      "schema": "SessionFeedback",
+      "description": "Collection of private session feedback from coaches to attendees"
+    },
+    "activity_registrations": {
+      "schema": "ActivityRegistration",
+      "description": "Collection of members registered/subscribed to sport disciplines"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper to check valid ID
+    function isValidId(id) {
+      return id != null && id.size() > 0 && id.size() < 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Is the user authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // General user profiles
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Activities collection
+    match /activities/{activityId} {
+      allow read, write: if true;
+    }
+
+    // Sessions collection
+    match /sessions/{sessionId} {
+      allow read, write: if true;
+    }
+
+    // Session Registrations
+    match /session_registrations/{registrationId} {
+      allow read, write: if true;
+    }
+
+    // Contact messages
+    match /contacts/{contactId} {
+      allow read, write: if true;
+    }
+
+    // Audit logs
+    match /audit_logs/{logId} {
+      allow read, write: if true;
+    }
+
+    // Teams
+    match /teams/{teamId} {
+      allow read, write: if true;
+    }
+
+    // Equipments
+    match /equipments/{equipmentId} {
+      allow read, write: if true;
+    }
+
+    // Session Feedback
+    match /session_feedback/{feedbackId} {
+      allow read, write: if true;
+    }
+
+    // Activity Registrations
+    match /activity_registrations/{registrationId} {
+      allow read, write: if true;
+    }
+  }
+}
